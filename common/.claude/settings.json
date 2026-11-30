@@ -33,10 +33,7 @@
       "Bash(postmaster:*)",
       "Bash(initdb:*)",
       "Bash(launchctl load:*)",
-      "Bash(launchctl start:*)",
-      "Bash(docker start:*)",
-      "Bash(docker restart:*)",
-      "Bash(docker run:*)"
+      "Bash(launchctl start:*)"
     ],
     "ask": [
       "Bash(gh pr comment:*)"
