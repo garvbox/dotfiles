@@ -39,9 +39,6 @@
       "Bash(docker run:*)"
     ],
     "ask": [
-      "Bash(git push:*)",
-      "Bash(gh pr create:*)",
-      "Bash(gh pr edit:*)",
       "Bash(gh pr comment:*)"
     ],
     "defaultMode": "auto"
