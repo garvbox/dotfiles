@@ -41,12 +41,6 @@
     "defaultMode": "auto"
   },
   "model": "opus",
-  "skillOverrides": {
-    "backlog": "off",
-    "rust": "off",
-    "code-review-local": "off",
-    "find-docs": "off"
-  },
   "hooks": {
     "PostToolUse": [
       {
