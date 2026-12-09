@@ -35,7 +35,6 @@ vim.pack.add {
   'https://github.com/windwp/nvim-autopairs',
   'https://github.com/stevearc/conform.nvim',
   'https://github.com/folke/flash.nvim',
-  'https://github.com/stevearc/oil.nvim',
   'https://github.com/folke/persistence.nvim',
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 
@@ -131,15 +130,6 @@ vim.api.nvim_create_autocmd('UIEnter', {
       },
       formatters_by_ft = {
         lua = { 'stylua' },
-      },
-    }
-
-    require('oil').setup {
-      view_options = {
-        show_hidden = true,
-        is_always_hidden = function(name, bufnr)
-          return vim.startswith(name, '__pycache__')
-        end,
       },
     }
 

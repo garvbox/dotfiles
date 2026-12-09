@@ -35,11 +35,6 @@ keymap('n', '<leader>d', '"_d', { desc = 'Delete without yanking' })
 keymap('v', '<leader>d', '"_d', { desc = 'Delete without yanking' })
 keymap('n', '<leader>p', '"_dP', { desc = 'Paste without yanking' })
 
--- Oil open
-keymap('n', '<leader>o', function()
-  require('oil').toggle_float()
-end, { desc = '[O]il file browser' })
-
 -- Open current file in Chrome
 keymap('n', '<leader>O', function()
   vim.system { 'open', '-a', 'Google Chrome', vim.fn.expand '%:p' }

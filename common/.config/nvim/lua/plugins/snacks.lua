@@ -63,6 +63,22 @@ require('snacks').setup {
       files = { hidden = true, exclude = files_exclude },
       grep = { hidden = true, exclude = grep_exclude },
       grep_word = { hidden = true, exclude = grep_exclude },
+      explorer = {
+        hidden = true,
+        ignored = true,
+        -- Explorer globs are converted to Lua patterns: no braces, no trailing slash.
+        exclude = { '__pycache__', '.venv', 'node_modules', 'target' },
+        auto_close = true,
+        jump = { close = true },
+        win = {
+          list = {
+            keys = {
+              ['o'] = 'explorer_add', -- oil muscle memory: `o` creates a file
+            },
+          },
+        },
+        layout = { preset = 'default', preview = true },
+      },
     },
   },
 }
@@ -74,6 +90,9 @@ keymap.set {
   -- Scratch
   { '<leader>.', function() Snacks.scratch() end, desc = 'Toggle Scratch Buffer' },
   { '<leader>S', function() Snacks.scratch.select() end, desc = 'Select Scratch Buffer' },
+
+  -- Explorer
+  { '<leader>o', function() Snacks.explorer() end, desc = '[O]pen file explorer' },
 
   -- Top pickers
   { '<leader><space>', function() Snacks.picker.smart() end, desc = 'Smart Find Files' },
