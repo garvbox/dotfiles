@@ -36,7 +36,10 @@
       "Bash(launchctl start:*)"
     ],
     "ask": [
-      "Bash(gh pr comment:*)"
+      "Bash(gh pr comment:*)",
+      "mcp__claude_ai_Slack__slack_send_message",
+      "mcp__claude_ai_Slack__slack_schedule_message",
+      "mcp__claude_ai_Slack__slack_add_reaction"
     ],
     "defaultMode": "auto"
   },
