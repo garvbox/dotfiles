@@ -4,6 +4,20 @@ local files_exclude = {
 }
 local grep_exclude = vim.list_extend({ '{tmp,.tmp}/', '.test_durations' }, files_exclude)
 
+local test_exclude = {
+  'tests/',
+  'test/',
+  '__tests__/',
+  'test_*.py',
+  '*_test.py',
+  '*_tests.py',
+  'conftest.py',
+  '*.{test,spec}.{ts,tsx,js,jsx}',
+}
+local function no_tests(base)
+  return vim.list_extend(vim.deepcopy(test_exclude), base)
+end
+
 local startup_ms
 
 require('snacks').setup {
@@ -103,6 +117,8 @@ keymap.set {
   { '<leader>ss', function() Snacks.picker() end, desc = '[S]earch [S]elect Picker' },
   { '<leader>sw', function() Snacks.picker.grep_word() end, desc = '[S]earch current [W]ord', mode = { 'n', 'x' } },
   { '<leader>sg', function() Snacks.picker.grep() end, desc = '[S]earch by [G]rep' },
+  { '<leader>sG', function() Snacks.picker.grep { exclude = no_tests(grep_exclude) } end, desc = '[S]earch by [G]rep (no tests)' },
+  { '<leader>sF', function() Snacks.picker.files { exclude = no_tests(files_exclude) } end, desc = '[S]earch [F]iles (no tests)' },
   { '<leader>sB', function() Snacks.picker.grep_buffers() end, desc = '[S]earch Grep Open [B]uffers' },
   { '<leader>sd', function() Snacks.picker.diagnostics() end, desc = '[S]earch [D]iagnostics' },
   { '<leader>sD', function() Snacks.picker.diagnostics_buffer() end, desc = '[S]earch Buffer [D]iagnostics' },
