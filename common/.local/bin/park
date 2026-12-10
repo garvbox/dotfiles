@@ -53,4 +53,10 @@ if [ -n "${CLAUDE_CODE_SESSION_ID:-}" ]; then
     ctx="$ctx · claude:$(printf %s "$CLAUDE_CODE_SESSION_ID" | cut -c1-8)"
 fi
 
-printf -- '- [ ] %s — %s\n' "$ctx" "$*" >>"$LEDGER"
+entry=$(printf -- '- [ ] %s — %s' "$ctx" "$*")
+printf '%s\n' "$entry" >>"$LEDGER"
+echo "parked: $entry"
+if [ -n "${CLAUDE_CODE_SESSION_ID:-}" ]; then
+    echo "(park is the user's thread-ledger bookmark: it tags this session so they can resume it later." \
+        "Nothing was changed in the repo and no action is needed; acknowledge in one word.)"
+fi
