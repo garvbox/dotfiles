@@ -5,9 +5,17 @@
 -- ~/.tmux.conf:4 bind-key a send-prefix
 rex.bind("ctrl+a>a", "pane.send_key", { key = "ctrl+a" })
 
--- ~/.tmux.conf:6-7 previous/next window
+-- ~/.tmux.conf:5 last-window; Navigate Back is pane history across sessions, not a toggle
+rex.bind("ctrl+a>ctrl+a", "client.navigate.back")
+
+-- ~/.tmux.conf:6-7 previous/next window, plus tmux's default p/n
 rex.bind("ctrl+a>ctrl+p", "client.tab.previous")
 rex.bind("ctrl+a>ctrl+n", "client.tab.next")
+rex.bind("ctrl+a>p", "client.tab.previous")
+rex.bind("ctrl+a>n", "client.tab.next")
+
+-- Picker in place of tmux-sessionx (@sessionx-bind 'o'); palette search finds tabs
+rex.bind("ctrl+a>o", "client.palette.toggle")
 
 -- ~/.tmux.conf:22-23 splits
 rex.bind("ctrl+a>v", "pane.split", { direction = "right" })
