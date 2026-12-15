@@ -7,6 +7,7 @@ rex.bind("ctrl+a>a", "pane.send_key", { key = "ctrl+a" })
 
 -- ~/.tmux.conf:5 last-window; Navigate Back is pane history across sessions, not a toggle
 rex.bind("ctrl+a>ctrl+a", "client.navigate.back")
+rex.bind("ctrl+a>ctrl+f", "client.navigate.forward")
 
 -- ~/.tmux.conf:6-7 previous/next window, plus tmux's default p/n
 rex.bind("ctrl+a>ctrl+p", "client.tab.previous")
