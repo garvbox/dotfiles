@@ -4,7 +4,7 @@
 -- rex.on doesn't work in init.lua, so these actions track tabs themselves.
 -- A switch made another way (cmd+N, mouse, palette, new tab) is noticed on the
 -- next run, so only the tab before a run of untracked switches is remembered.
--- History resets when the config reloads.
+-- History resets when the config reloads; until then it goes to the previous tab.
 local tab_history = {}
 
 local function sync_tabs(ctx)
@@ -49,7 +49,6 @@ rex.action{
   category = "Tab",
   run = function(ctx)
     local h, view = sync_tabs(ctx)
-    if h.previous == nil then return end
     local exists = false
     for _, w in ipairs(view.windows or {}) do
       if w.window_id == h.previous then
@@ -57,11 +56,13 @@ rex.action{
         break
       end
     end
-    if not exists then
-      h.previous = nil
-      return
+    local _, err
+    if exists then
+      _, err = rex.session.focus_window{ window_id = h.previous }
+    else
+      -- No usable history (fresh reload, or that tab closed): fall back to the previous tab.
+      _, err = rex.session.focus_previous_window{ wrap = true }
     end
-    local _, err = rex.session.focus_window{ window_id = h.previous }
     if err ~= nil then error(err, 0) end
     sync_tabs(ctx)
   end,
